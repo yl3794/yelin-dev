@@ -61,15 +61,16 @@
   </header>
   <section class="later">
     <h2>Try it</h2>
+    <p class="demo-cap">Switch the <b>Cache</b> off and on to see how keeping recent results close cuts response time from 92 ms to 51 ms. Then press <b>Race</b> to compare recomputing everything with updating only what changed.</p>
     <div class="demo">
-      <div class="stage3d" id="cache3d" role="img" aria-label="3D view of requests going from an app through an API to either a fast Redis cache or a slower database."><span class="drag-hint" title="Drag to rotate" aria-hidden="true">⟲</span><div class="kpi"><b id="p99">51</b> ms</div></div>
+      <div class="stage3d" id="cache3d" role="img" aria-label="3D view of requests going from an app through an API to either a fast Redis cache or a slower database."><span class="drag-hint" title="Drag to rotate" aria-hidden="true"><i>⟲</i> <small>Drag to rotate</small></span><div class="kpi"><b id="p99">51</b> ms</div></div>
       <div class="controls">
         <label class="toggle" for="cache"><input type="checkbox" id="cache" checked><span class="switch" aria-hidden="true"></span><span>Cache</span></label>
       </div>
       <p class="note">Simulated</p>
     </div>
     <div class="demo">
-      <div class="stage3d" id="race3d" role="img" aria-label="Two blocks race down tracks. Incremental updates finish in about a third of the time of a full recompute."><span class="drag-hint" title="Drag to rotate" aria-hidden="true">⟲</span></div>
+      <div class="stage3d" id="race3d" role="img" aria-label="Two blocks race down tracks. Incremental updates finish in about a third of the time of a full recompute."><span class="drag-hint" title="Drag to rotate" aria-hidden="true"><i>⟲</i> <small>Drag to rotate</small></span></div>
       <div class="controls"><button class="btn" type="button" id="race">▶ Race</button></div>
     </div>
   </section>
@@ -78,6 +79,7 @@
 <footer class="foot"><a href="index.html">← Back to home</a><a href="#">Back to top ↑</a></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="site.js"></script>
+<script src="stickynav.js"></script>
 <script src="book.js"></script>
 <script src="scene3d.js"></script>
 <script>

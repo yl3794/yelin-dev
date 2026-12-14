@@ -58,8 +58,9 @@ input[type=range] { width: 200px; accent-color: #C98A00; }
   </header>
   <section class="later">
     <h2>Try a squat</h2>
+    <p class="demo-cap">Drag the depth slider or press <b>Reps</b> to squat. Turn on <b>Knees in</b> to see the coach catch bad form, the way my backend turns tracked joints into feedback.</p>
     <div class="demo">
-      <div class="stage3d" id="squat3d" role="img" aria-label="A 3D figure squats. Its joints are tracked in blue, and an AI coach bubble gives short feedback."><span class="drag-hint" title="Drag to rotate" aria-hidden="true">⟲</span><div class="bubble3" id="bub" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span id="msg">…</span></div></div>
+      <div class="stage3d" id="squat3d" role="img" aria-label="A 3D figure squats. Its joints are tracked in blue, and an AI coach bubble gives short feedback."><span class="drag-hint" title="Drag to rotate" aria-hidden="true"><i>⟲</i> <small>Drag to rotate</small></span><div class="bubble3" id="bub" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span id="msg">…</span></div></div>
       <div class="controls">
         <input type="range" id="depth" min="0" max="100" value="0" aria-label="Squat depth">
         <label class="toggle" for="cave"><input type="checkbox" id="cave"><span class="switch" aria-hidden="true"></span><span>Knees in</span></label>
@@ -73,6 +74,7 @@ input[type=range] { width: 200px; accent-color: #C98A00; }
 <footer class="foot"><a href="index.html">← Back to home</a><a href="#">Back to top ↑</a></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="site.js"></script>
+<script src="stickynav.js"></script>
 <script src="book.js"></script>
 <script src="scene3d.js"></script>
 <script>

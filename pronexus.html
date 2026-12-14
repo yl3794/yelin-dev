@@ -75,10 +75,11 @@
   </header>
   <section class="later">
     <h2>Try it</h2>
+    <p class="demo-cap">Pick an example applicant and press <b>Match</b>. The demo cleans up their skill names, finds the closest roles among thousands of openings, and ranks the top three, the same steps my matching pipeline runs.</p>
     <div class="demo">
       <div class="demo-stage">
         <div class="pick" role="group" aria-label="Example applicants" id="pick"></div>
-        <div class="stage3d" id="match3d" role="img" aria-label="A 3D view: an applicant card on the left, a sphere of job roles in the middle, and three ranked bars on the right where the best matches land."><span class="drag-hint" title="Drag to rotate" aria-hidden="true">⟲</span></div>
+        <div class="stage3d" id="match3d" role="img" aria-label="A 3D view: an applicant card on the left, a sphere of job roles in the middle, and three ranked bars on the right where the best matches land."><span class="drag-hint" title="Drag to rotate" aria-hidden="true"><i>⟲</i> <small>Drag to rotate</small></span></div>
         <p class="legend" id="legend"></p>
         <div class="norm"><div class="normrow" id="norm"></div></div>
       </div>
@@ -91,6 +92,7 @@
 <footer class="foot"><a href="index.html">← Back to home</a><a href="#">Back to top ↑</a></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="site.js"></script>
+<script src="stickynav.js"></script>
 <script src="book.js"></script>
 <script src="scene3d.js"></script>
 <script>
@@ -136,7 +138,7 @@
 
   people.forEach((p, i) => {
     const b = document.createElement('button');
-    b.className = 'chip'; b.type = 'button'; b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-2px;margin-right:4px;fill:none;stroke:currentColor;stroke-width:2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>' + p.name.slice(-1); b.setAttribute('aria-label', p.name); b.setAttribute('aria-pressed', i === 0);
+    b.className = 'chip'; b.type = 'button'; b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-2px;margin-right:4px;fill:none;stroke:currentColor;stroke-width:2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>' + p.name; b.setAttribute('aria-label', p.name); b.setAttribute('aria-pressed', i === 0);
     b.addEventListener('click', () => { cur = i; [...pick.children].forEach((c, j) => c.setAttribute('aria-pressed', j === i)); reset(); });
     pick.appendChild(b);
   });

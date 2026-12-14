@@ -49,8 +49,9 @@
   </header>
   <section class="later">
     <h2>Try breaking it</h2>
+    <p class="demo-cap">Press <b>Break it</b> to send the pipeline timeouts and repeated data. With <b>Safe retries</b> on, every record is saved exactly once; turn it off to see the duplicates my design prevents.</p>
     <div class="demo">
-      <div class="stage3d" id="pipe3d" role="img" aria-label="A 3D pipeline: records travel from three sources through an ingest step into a database. A button makes one request time out so you can watch it retry."><span class="drag-hint" title="Drag to rotate" aria-hidden="true">⟲</span></div>
+      <div class="stage3d" id="pipe3d" role="img" aria-label="A 3D pipeline: records travel from three sources through an ingest step into a database. A button makes one request time out so you can watch it retry."><span class="drag-hint" title="Drag to rotate" aria-hidden="true"><i>⟲</i> <small>Drag to rotate</small></span></div>
       <p class="say" id="say" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
       <div class="controls">
         <button class="btn" id="breakBtn" type="button">⚡ Break it</button>
@@ -65,6 +66,7 @@
 <footer class="foot"><a href="index.html">← Back to home</a><a href="#">Back to top ↑</a></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="site.js"></script>
+<script src="stickynav.js"></script>
 <script src="book.js"></script>
 <script src="scene3d.js"></script>
 <script>

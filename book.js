@@ -44,6 +44,7 @@
       ${k < S - 1 ? strip(front, back, k + 1) : ''}</div>`;
   };
   book.innerHTML = `
+    <p class="book-hint">Tap a page to turn it. Tap a name to open it.</p>
     <div class="mag-scene">
       <svg class="swoosh" viewBox="0 0 600 420" preserveAspectRatio="none" aria-hidden="true">
         <path pathLength="1" d="M40 250 C 150 360, 420 380, 560 230"/><path pathLength="1" d="M70 150 C 200 60, 440 70, 540 170"/></svg>

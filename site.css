@@ -187,6 +187,13 @@ footer.foot a:hover { color: var(--ink); }
 .stage3d canvas { display: block; }
 .l3 { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; font-family: var(--serif); font-size: 14px; font-style: italic; font-weight: 600; color: var(--muted); background: none; padding: 0; will-change: transform; }
 .drag-hint { position: absolute; right: 14px; top: 8px; font-size: 22px; color: var(--muted); pointer-events: none; animation: nudge 2.4s ease-in-out infinite; }
+.drag-hint small { font-size: 15px; font-style: italic; vertical-align: 3px; }
+/* only the arrow wiggles, so the words stay level */
+.drag-hint:has(i) { animation: none; }
+.drag-hint i { display: inline-block; font-style: normal; animation: nudge 2.4s ease-in-out infinite; }
+/* one line above each demo saying what to do and what it shows */
+.demo-cap { font-size: 19px; line-height: 1.5; color: var(--muted); margin: -6px 0 18px; max-width: 46em; }
+.demo-cap b { color: var(--ink); font-weight: 600; }
 @keyframes nudge { 50% { transform: rotate(-35deg); } }
 @media (max-width: 640px) { .stage3d { height: 280px; } }
 
@@ -259,6 +266,7 @@ a.ti:hover { transform: translateY(-3px) rotate(-2deg) scale(1.06); background: 
 .swoosh { display: none; }
 .swoosh.go path + path { animation-delay: .08s; }
 @keyframes swoosh { 0% { stroke-dashoffset: 1; opacity: .7; } 60% { opacity: .7; } 100% { stroke-dashoffset: -1; opacity: 0; } }
+.book-hint { margin: 0 0 -10px; font-size: 18px; font-style: italic; color: var(--muted); text-align: center; }
 .book-nav { display: flex; align-items: center; gap: 14px; font-size: 16px; color: var(--muted); font-style: italic; }
 .book-nav button { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--paper); font: 600 20px/1 var(--serif); color: var(--ink); cursor: pointer; transition: background .2s, transform .2s var(--ease); }
 .book-nav button:hover:not(:disabled) { background: var(--sun); transform: translateY(-2px); }
