@@ -1,4 +1,4 @@
-// Keeps the menu reachable: once the banner scrolls away, a light, see-through copy of the
+// Keeps the menu reachable: as soon as the top menu scrolls away, a light, see-through copy of the
 // top navigation slides down and stays pinned to the top of the window.
 (() => {
   const nav = document.querySelector('header.banner nav');
@@ -31,7 +31,8 @@
 
   let shown = false;
   const update = () => {
-    const show = banner.getBoundingClientRect().bottom < 0;
+    // appear as soon as the original menu scrolls out of view, so the menu is never missing
+    const show = nav.getBoundingClientRect().bottom < 0;
     if (show === shown) return;
     shown = show;
     bar.classList.toggle('show', show);
