@@ -372,3 +372,6 @@ main .head { margin-top: 18px; }
 main > section { padding-block: 44px 72px; }
 .banner-inner { max-width: 960px; }
 .head .tags { margin-top: 10px; }
+/* no section numbers: just a quiet hairline between sections */
+main > section[data-num]::before { content: none; }
+.toc a span { display: none; }
