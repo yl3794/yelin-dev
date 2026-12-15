@@ -7,8 +7,8 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // name, link, role, page color, text color, highlight color, art
   const items = [
-    ['TikTok', 'https://www.tiktok.com/about?lang=en', 'Incoming software engineer intern', '#16181D', '#FFF1C4', '#6B5A1E', 'notes'],
-    ['idlexperts', 'https://idlexperts.ai/', 'Problem Design Engineer', '#FFFFFF', '#16181D', '#FFF1C4', 'loop'],
+    ['TikTok', 'tiktok.html', 'Incoming software engineer intern', '#16181D', '#FFF1C4', '#6B5A1E', 'notes'],
+    ['idlexperts', 'idlexperts.html', 'Problem Design Engineer', '#FFFFFF', '#16181D', '#FFF1C4', 'loop'],
     ['ProNexus', 'pronexus.html', 'Software Engineer Intern', '#F2C94C', '#16181D', '#FFF1C4', 'dots'],
     ['Enhansys', 'enhansys.html', 'Backend Developer Intern', '#FFF1C4', '#16181D', '#F2C94C', 'bars'],
     ['Real-time pipeline', 'rec-pipeline.html', 'Personal project', '#16181D', '#FFF1C4', '#6B5A1E', 'waves'],

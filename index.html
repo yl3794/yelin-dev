@@ -82,6 +82,11 @@ nav a:hover::after, nav a.on::after { transform: scaleX(1); }
 .hero { position: relative; z-index: 3; margin-top: -110px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 16px 32px; }
 .hero-text { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding-top: 128px; }
 .hero p { color: var(--muted); font-size: 22px; line-height: 1.5; max-width: 26em; }
+/* two clear next steps for a recruiter, right in the introduction */
+.hero .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 4px; }
+.cta-main { font-size: 19px; font-weight: 600; color: var(--paper); background: var(--ink); border-radius: 999px; padding: 9px 22px; box-shadow: 4px 5px 0 var(--sun-deep); transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+.cta-main:hover { transform: translate(-2px, -2px); box-shadow: 6px 7px 0 var(--sun-deep); }
+.cta-alt { font-size: 19px; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--sun-deep); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .name { position: relative; white-space: nowrap; }
 .name svg { position: absolute; left: -4%; bottom: -0.16em; width: 108%; height: .32em; overflow: visible; }
 .name path { fill: none; stroke: var(--sun-deep); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 160; stroke-dashoffset: 0; animation: draw 1s .45s var(--ease) backwards; }
@@ -106,6 +111,8 @@ nav a:hover::after, nav a.on::after { transform: scaleX(1); }
 .prose { font-size: 22px; line-height: 1.6; max-width: var(--measure); display: flex; flex-direction: column; gap: 14px; }
 .prose a { font-weight: 600; background-image: linear-gradient(var(--sun), var(--sun)); background-size: 100% 38%; background-position: 0 88%; background-repeat: no-repeat; transition: background-size .3s var(--ease); padding-inline: 1px; }
 .prose a:hover { background-size: 100% 100%; }
+/* a highlighted fact that is not a link */
+.prose .key { font-weight: 600; background-image: linear-gradient(var(--sun), var(--sun)); background-size: 100% 38%; background-position: 0 88%; background-repeat: no-repeat; padding-inline: 1px; }
 /* links that should not be highlighted: plain text with a quiet underline on hover */
 .prose a.plain { font-weight: inherit; background: none; padding: 0; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color .3s var(--ease); }
 .prose a.plain:hover { text-decoration-color: var(--sun-deep); }
@@ -346,6 +353,7 @@ footer a:hover { color: var(--ink); }
     <div class="hero-text">
       <h1 class="reveal" style="--i:1">Hi, I'm <span class="name">Ye.<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 22 2, 42 11, 60 6 S 90 3, 98 7"/></svg></span></h1>
       <p class="reveal" style="--i:2">I'm a computer science student at Cornell with a minor in AI. I build the backend systems behind data and AI products: the pipelines that move data, the databases that store it, and the APIs that serve it fast.</p>
+      <p class="cta reveal" style="--i:3"><a class="cta-main" href="resume.pdf" target="_blank" rel="noopener">View my résumé</a><a class="cta-alt" href="#contact">Say hi →</a></p>
     </div>
     <button class="me-photo reveal" style="--i:3" type="button" id="me" aria-label="Say hi">
       <span class="bubble" aria-hidden="true">hi there!</span>
@@ -371,7 +379,7 @@ footer a:hover { color: var(--ink); }
   <section id="now" aria-labelledby="now-h" class="reveal" style="--i:5">
     <h2 id="now-h">What I'm up to</h2>
     <div class="prose">
-      <p>Next summer, I'll be a <a href="https://www.tiktok.com/about?lang=en" target="_blank" rel="noopener">software engineer intern at TikTok</a> on the Ads Measurement and Signal team.</p>
+      <p>Next summer, I'll be a <strong class="key">software engineer intern at TikTok</strong> on the Ads Measurement and Signal team.</p>
       <p>Right now, I'm building a <a class="plain" href="rec-pipeline.html">real-time recommendation pipeline</a> that turns user activity into ranking features in milliseconds. I'm also looking for a <mark class="hl">winter software engineering internship in backend and data infrastructure</mark>.</p>
       <p>On campus, I started the AWS Student Builder Group and I'm on the tech committee and an outreach volunteer at Women in Computing at Cornell.</p>
     </div>
@@ -386,8 +394,8 @@ footer a:hover { color: var(--ink); }
     <h2 id="work-h">Work experience</h2>
     <ul class="timeline" id="timeline">
       <li class="fill" aria-hidden="true"></li>
-      <li class="next later" style="--d:1"><a href="https://www.tiktok.com/about?lang=en" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span><span class="co">TikTok<span class="tag">Incoming</span></span><span class="when">Summer 2027</span><span class="role">Software Engineer Intern, Ads Measurement and Signal</span></a></li>
-      <li class="later" style="--d:2"><a href="https://idlexperts.ai/" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span><span class="co">idlexperts</span><span class="when">Feb 2026–now</span><span class="role">Problem Design Engineer: designing the tasks and environments that train frontier AI models</span></a></li>
+      <li class="next later" style="--d:1"><a href="tiktok.html"><span class="dot" aria-hidden="true"></span><span class="co">TikTok<span class="tag">Incoming</span></span><span class="when">Summer 2027</span><span class="role">Software Engineer Intern, Ads Measurement and Signal</span></a></li>
+      <li class="later" style="--d:2"><a href="idlexperts.html"><span class="dot" aria-hidden="true"></span><span class="co">idlexperts</span><span class="when">Feb 2026–now</span><span class="role">Problem Design Engineer: designing the tasks and environments that train frontier AI models</span></a></li>
       <li class="later" style="--d:3"><a href="pronexus.html"><span class="dot" aria-hidden="true"></span><span class="co">ProNexus</span><span class="when">May–Aug 2026</span><span class="role">Software Engineer Intern: matched 20,000+ applicants to 3,000+ roles</span></a></li>
       <li class="later" style="--d:4"><a href="enhansys.html"><span class="dot" aria-hidden="true"></span><span class="co">Enhansys</span><span class="when">Feb–May 2026</span><span class="role">Backend Developer Intern: loaded 1.27M+ market data records in under an hour</span></a></li>
     </ul>

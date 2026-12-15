@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>idlexperts · Ye Lin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316181D'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23F2C94C'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='34' fill='%2316181D'%3EY%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ye Lin · Backend &amp; data infrastructure">
+<meta property="og:description" content="Cornell CS student building the pipelines, databases, and APIs behind data and AI products.">
+<meta property="og:image" content="https://yl3794.github.io/yelin-dev/og-image.jpg">
+<meta property="og:url" content="https://yl3794.github.io/yelin-dev/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Ye Lin, Problem Design Engineer at idlexperts: designing the tasks and environments that train frontier AI models.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<header class="banner">
+  <div class="banner-img" aria-hidden="true"></div>
+  <div class="banner-inner">
+    <nav class="top" aria-label="Main">
+      <a class="me" href="index.html">Ye Lin</a>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#life">Life</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <a class="back reveal" href="index.html#work">← Back to home</a>
+  <header class="head">
+    <div class="head-text">
+      <h1 class="reveal" style="--i:2"><a class="co-link" href="https://idlexperts.ai/" target="_blank" rel="noopener" title="Visit idlexperts.ai">idlexperts</a></h1>
+      <p class="lede summary reveal" style="--i:3">As a Problem Design Engineer at idlexperts, I design the tasks and environments that train frontier AI models. A good task has to be realistic, hard enough to teach something, and checkable, so a grader can tell whether the model really solved it. I write a problem, study how models attempt it, and tighten it until only genuine solutions pass. The specific projects are confidential.</p>
+      <ul class="tags reveal" style="--i:4" aria-label="Topics"><li>Problem design</li><li>AI evaluation</li><li>Python</li></ul>
+    </div>
+  </header>
+  <section class="later">
+    <h2>Tighten the task</h2>
+    <p class="demo-cap">Press <b>Run attempts</b> to send model answers through a grader. Some pass by taking a shortcut. Turn on <b>Tighten the task</b> to close the loophole, the way I revise problems until only real solutions pass. Simplified illustration; project details are confidential.</p>
+    <div class="demo">
+      <div class="stage3d" id="task3d" role="img" aria-label="A 3D illustration: a task card sends work to a spinning model, whose answers travel through a grader gate. Blue spheres are real solutions; amber shapes are shortcuts, which pass until the task is tightened."><span class="drag-hint" title="Drag to rotate" aria-hidden="true"><i>⟲</i> <small>Drag to rotate</small></span></div>
+      <p class="say" id="say" aria-live="polite"></p>
+      <div class="controls">
+        <button class="btn" id="runTask" type="button">▶ Run attempts</button>
+        <label class="toggle" for="tight"><input type="checkbox" id="tight"><span class="switch" aria-hidden="true"></span><span>Tighten the task</span></label>
+        <span class="readout"><span>attempts <b id="nTries">0</b></span><span>passed <b id="nPass">0</b></span><span>shortcuts caught <b id="nCaught">0</b></span></span>
+      </div>
+      <p class="note">Illustration, example data</p>
+    </div>
+  </section>
+  <nav class="book" aria-label="More work" data-current="idlexperts.html"></nav>
+</main>
+<footer class="foot"><a href="index.html">← Back to home</a><a href="#">Back to top ↑</a></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="site.js"></script>
+<script src="stickynav.js"></script>
+<script src="book.js"></script>
+<script src="scene3d.js"></script>
+<script>
+
+// Problem design, simplified: model attempts go to a grader. A loose task lets
+// shortcut answers pass; tightening the task makes only real solutions pass.
+(() => {
+  const el = document.getElementById('task3d');
+  const M = window.Mini3D && Mini3D(el, { camZ: 12, camY: 2.4, fitWidth: 9.4, rotY: -0.3, rotX: 0.2 });
+  if (!M) return;
+  const { T, group, mat, edges, label, remove } = M;
+  const say = document.getElementById('say'), tight = document.getElementById('tight');
+  const out = { a: document.getElementById('nTries'), p: document.getElementById('nPass'), c: document.getElementById('nCaught') };
+  const INK = 0x16181D, SUN = 0xF2C94C, BLUE = 0x1E4FD8, GREEN = 0x1F8A4C, RED = 0xD23B2F, AMBER = 0xC98A00, WHITE = 0xFFFFFF;
+  const TASK = new T.Vector3(-3.8, 0, 0), MODEL = new T.Vector3(0, 0, 0), GRADE = new T.Vector3(3.7, 0, 0);
+  // the task: a written problem card
+  const cg = new T.BoxGeometry(1.1, 1.45, 0.08), card = new T.Mesh(cg, mat(WHITE)); card.position.copy(TASK); card.add(edges(cg)); group.add(card);
+  [0.42, 0.22, 0.02, -0.18].forEach((y, i) => { const l = new T.Mesh(new T.BoxGeometry(i ? 0.72 : 0.5, 0.07, 0.02), mat(i ? 0xC9CDD3 : SUN)); l.position.set(-0.1 + (i ? 0.1 : 0), y, 0.05); card.add(l); });
+  const lock = new T.Mesh(new T.TorusGeometry(0.16, 0.04, 8, 30), mat(SUN)); lock.position.set(0, -0.48, 0.06); card.add(lock);
+  // the model: a glowing core
+  const core = new T.Mesh(new T.IcosahedronGeometry(0.7, 1), mat(BLUE, { flatShading: true })); core.position.copy(MODEL); group.add(core);
+  // the grader: a gate that checks each answer
+  const gg = new T.BoxGeometry(0.3, 1.8, 0.6), gl = new T.Mesh(gg, mat(INK)), gr = new T.Mesh(gg, mat(INK));
+  gl.position.set(GRADE.x - 0.6, 0, 0); gr.position.set(GRADE.x + 0.6, 0, 0); group.add(gl, gr);
+  const beam = new T.Mesh(new T.BoxGeometry(1.5, 0.12, 0.6), mat(SUN)); beam.position.set(GRADE.x, 0.96, 0); group.add(beam);
+  const arc = (a, b) => { const pts = []; for (let k = 0; k <= 24; k++) { const t = k / 24; pts.push(a.clone().lerp(b, t).add(new T.Vector3(0, Math.sin(Math.PI * t) * 0.35, 0))); }
+    const l = new T.Line(new T.BufferGeometry().setFromPoints(pts), new T.LineDashedMaterial({ color: INK, dashSize: 0.12, gapSize: 0.14, transparent: true, opacity: 0.3 })); l.computeLineDistances(); group.add(l); };
+  arc(TASK, MODEL); arc(MODEL, GRADE);
+  [['Task', -3.8, -1.25], ['Model', 0, -1.05], ['Grader', 3.7, -1.3]].forEach(([n, x, y]) => label(n, 'sm').pos.set(x, y, 0));
+  let tries = 0, pass = 0, caught = 0, parts = [], flashes = [], queue = [];
+  function flash(text, cls, pos) { const L = label(text, 'flash ' + cls); L.pos.copy(pos); flashes.push({ L, life: 1 }); }
+  function attempt(kind) {   // kind: 'real' = a genuine solution, 'shortcut' = gets the right-looking answer the wrong way
+    const mesh = new T.Mesh(kind === 'real' ? new T.SphereGeometry(0.14, 14, 14) : new T.OctahedronGeometry(0.17), mat(kind === 'real' ? BLUE : AMBER)); group.add(mesh);
+    parts.push({ kind, t: 0, seg: 0, mesh });
+  }
+  function pos(p) {
+    const a = p.seg === 0 ? TASK : MODEL, b = p.seg === 0 ? MODEL : GRADE, t = p.t, e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    return a.clone().lerp(b, e).add(new T.Vector3(0, Math.sin(Math.PI * e) * 0.35, 0));
+  }
+  function run() {
+    ['real', 'shortcut', 'real', 'real', 'shortcut', 'real'].forEach((k, i) => queue.push({ at: i * 0.45, k }));
+    say.textContent = tight.checked ? 'Running attempts on the tightened task.' : 'Running attempts on the first draft of the task.';
+  }
+  M.onFrame(dt => {
+    queue.forEach(q => { q.at -= dt; if (q.at <= 0 && !q.sent) { q.sent = true; attempt(q.k); } });
+    queue = queue.filter(q => !q.sent);
+    core.rotation.y += dt * 0.6; core.rotation.x += dt * 0.25;
+    const sp = window.REDUCE ? 0.4 : 0.7;
+    parts.forEach(p => {
+      p.t += dt * sp;
+      if (p.t >= 1) {
+        if (p.seg === 0) { p.seg = 1; p.t = 0; }
+        else {
+          p.done = true; tries++;
+          const top = GRADE.clone().add(new T.Vector3(0, 1.45, 0));
+          if (p.kind === 'real') { pass++; flash('✓ real solution', 'green', top); }
+          else if (tight.checked) { caught++; flash('✗ shortcut caught', 'red', top); }
+          else { pass++; flash('passed by shortcut', 'amber', top); say.textContent = 'A shortcut passed. The task needs tightening.'; }
+        }
+      }
+      if (!p.done) p.mesh.position.copy(pos(p)); else group.remove(p.mesh);
+    });
+    parts = parts.filter(p => !p.done);
+    flashes.forEach(f => { f.life -= dt * 0.6; f.L.pos.y += dt * 0.35; f.L.el.style.opacity = Math.max(0, Math.min(1, f.life * 2)); if (f.life <= 0) remove(f.L); });
+    flashes = flashes.filter(f => f.life > 0);
+    lock.visible = tight.checked; lock.rotation.z += dt;
+    out.a.textContent = tries; out.p.textContent = pass; out.c.textContent = caught;
+  });
+  document.getElementById('runTask').addEventListener('click', run);
+  tight.addEventListener('change', () => { tries = pass = caught = 0; say.textContent = tight.checked ? 'Task tightened: only real solutions should pass.' : 'Back to the first draft.'; run(); });
+  run();
+})();
+
+</script>
+</body>
+</html>
