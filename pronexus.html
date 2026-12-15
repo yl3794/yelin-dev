@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="site.css?v=20261215i">
+<link rel="stylesheet" href="site.css?v=20261215f">
 <style>
 
 .pick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
@@ -69,7 +69,7 @@
     <div class="head-text">
       <h1 class="reveal" style="--i:2"><a class="co-link" href="https://www.pronexus.ai/" target="_blank" rel="noopener" title="Visit www.pronexus.ai">ProNexus</a></h1>
       <p class="lede summary reveal" style="--i:3">As a Software Engineer Intern at ProNexus, I built a two-stage pipeline that helps recruiters find the right candidates faster. It first uses FAISS to quickly pull the closest roles for each of 20,000+ applicants, then ranks them with XGBoost across 3,000+ open roles. I also used AI classification to translate skills into one shared vocabulary, so a résumé that says "ReactJS" matches a job that asks for "React." Finally, I made reprocessing a candidate 80% faster, from 15 seconds to 3, with incremental writes, automatic retries, and rate-limit handling.</p>
-      <dl class="facts reveal" style="--i:4"><div><dt>Role</dt><dd>Software Engineer Intern</dd></div><div><dt>Team</dt><dd>Founders and fellow interns</dd></div><div><dt>Stack</dt><dd>Python · FAISS · XGBoost · LLMs</dd></div></dl>
+      <ul class="tags reveal" style="--i:4" aria-label="Tools"><li>Python</li><li>FAISS</li><li>XGBoost</li><li>LLMs</li></ul>
       
     </div>
   </header>
@@ -96,21 +96,21 @@
     <div class="decisions">
       <article class="decision">
         <h3>Two stages, not one</h3>
-        <p><b>Problem</b> Scoring every applicant against every role means more than 60 million pairs, too slow for a detailed model.</p>
-        <p><b>What I did</b> FAISS retrieval narrows each applicant to a short list of likely roles first, so XGBoost only ranks a handful of candidates.</p>
-        <p class="result"><strong>Automated</strong> shortlisting across 20,000+ applicants.</p>
+        <p><b>Problem.</b> Scoring every applicant against every role means more than 60 million pairs, too slow for a detailed model.</p>
+        <p><b>What I did.</b> FAISS retrieval narrows each applicant to a short list of likely roles first, so XGBoost only ranks a handful of candidates.</p>
+        <p class="result">Automated candidate <strong>shortlisting</strong> across the full pool.</p>
       </article>
       <article class="decision">
         <h3>One vocabulary for skills</h3>
-        <p><b>Problem</b> Résumés and job posts name the same skill differently, like “ReactJS” and “React,” so good matches were missed.</p>
-        <p><b>What I did</b> LLM-based classification maps every skill onto a shared taxonomy before matching.</p>
-        <p class="result"><strong>Fewer misses</strong> More recruiter-approved matches and fewer overlooked candidates.</p>
+        <p><b>Problem.</b> Résumés and job posts name the same skill differently, like “ReactJS” and “React,” so good matches were missed.</p>
+        <p><b>What I did.</b> LLM-based classification maps every skill onto a shared taxonomy before matching.</p>
+        <p class="result"><strong>Fewer overlooked</strong> qualified candidates and more recruiter-approved matches.</p>
       </article>
       <article class="decision">
         <h3>Fast recovery from failed exports</h3>
-        <p><b>Problem</b> Exports sometimes failed or were throttled by API rate limits, and reprocessing a candidate was slow.</p>
-        <p><b>What I did</b> Incremental export writes, automatic retries, and rate-limit handling, so a failure only redoes what's missing.</p>
-        <p class="result"><strong>80% faster</strong> Reprocessing went from 15 s to 3 s.</p>
+        <p><b>Problem.</b> Exports sometimes failed or were throttled by API rate limits, and reprocessing a candidate was slow.</p>
+        <p><b>What I did.</b> Incremental export writes, automatic retries, and rate-limit handling, so a failure only redoes what's missing.</p>
+        <p class="result">Reprocessing <strong>80% faster</strong>: 15 s → 3 s.</p>
       </article>
     </div>
   </section>

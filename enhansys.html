@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="site.css?v=20261215i">
+<link rel="stylesheet" href="site.css?v=20261215f">
 <style>
 
 .demo canvas { display: block; width: 100%; height: 240px; }
@@ -43,7 +43,7 @@
     <div class="head-text">
       <h1 class="reveal" style="--i:2"><a class="co-link" href="https://enhansys.ai/" target="_blank" rel="noopener" title="Visit enhansys.ai">Enhansys</a></h1>
       <p class="lede summary reveal" style="--i:3">As a Backend Developer Intern at Enhansys, an energy storage startup, I built the pipeline that brings years of Italian electricity market data into one database. Using parallel requests and Docker workers, it loaded more than 1.27 million historical records in under an hour. I replaced manual scripts with Apache Airflow, which runs all 23 data sources on schedule and retries automatically when a source fails, and I made every write safe to repeat so retries never create duplicates. I also standardized the data cleaning with dbt, cutting manual fix-up work by 56%.</p>
-      <dl class="facts reveal" style="--i:4"><div><dt>Role</dt><dd>Backend Developer Intern</dd></div><div><dt>Team</dt><dd>7 students via Women in Computing at Cornell</dd></div><div><dt>Stack</dt><dd>Python · Airflow · Docker · TimescaleDB · dbt</dd></div></dl>
+      <ul class="tags reveal" style="--i:4" aria-label="Tools"><li>Python</li><li>Airflow</li><li>Docker</li><li>TimescaleDB</li><li>dbt</li></ul>
       
     </div>
   </header>
@@ -70,21 +70,21 @@
     <div class="decisions">
       <article class="decision">
         <h3>Parallel, containerized backfill</h3>
-        <p><b>Problem</b> Years of historic market data had to be loaded before the team could query it.</p>
-        <p><b>What I did</b> Ingestion runs as Dockerized workers that send API requests in parallel.</p>
-        <p class="result"><strong>1.27M+ records</strong> Loaded in under one hour.</p>
+        <p><b>Problem.</b> Years of historic market data had to be loaded before the team could query it.</p>
+        <p><b>What I did.</b> Ingestion runs as Dockerized workers that send API requests in parallel.</p>
+        <p class="result"><strong>1.27M+ records</strong> loaded in under one hour.</p>
       </article>
       <article class="decision">
         <h3>Writes that are safe to retry</h3>
-        <p><b>Problem</b> When a request fails and retries, a naive pipeline saves the same records twice.</p>
-        <p><b>What I did</b> Every TimescaleDB write is idempotent: repeating a batch leaves the data unchanged instead of adding duplicates.</p>
-        <p class="result"><strong>0 duplicates</strong> Backfills stay clean even when requests retry.</p>
+        <p><b>Problem.</b> When a request fails and retries, a naive pipeline saves the same records twice.</p>
+        <p><b>What I did.</b> Every TimescaleDB write is idempotent: repeating a batch leaves the data unchanged instead of adding duplicates.</p>
+        <p class="result">Backfills with <strong>zero duplicate</strong> records during retries.</p>
       </article>
       <article class="decision">
         <h3>Airflow instead of cron</h3>
-        <p><b>Problem</b> Sources ran on cron jobs and by hand, so one flaky API meant manual cleanup.</p>
-        <p><b>What I did</b> Moved ingestion, validation, and loading for all 23 sources into Airflow with exponential-backoff retries, and standardized transforms in dbt.</p>
-        <p class="result"><strong>56% less</strong> manual reconciliation, plus automatic recovery from transient failures.</p>
+        <p><b>Problem.</b> Sources ran on cron jobs and by hand, so one flaky API meant manual cleanup.</p>
+        <p><b>What I did.</b> Moved ingestion, validation, and loading for all 23 sources into Airflow with exponential-backoff retries, and standardized transforms in dbt.</p>
+        <p class="result">Automatic recovery from transient failures, and <strong>56% less</strong> manual reconciliation.</p>
       </article>
     </div>
   </section>

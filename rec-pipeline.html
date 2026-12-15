@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="site.css?v=20261215i">
+<link rel="stylesheet" href="site.css?v=20261215f">
 <style>
 
 .flow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; font-size: 17px; }
@@ -55,7 +55,7 @@
     <div class="head-text">
       <h1 class="reveal" style="--i:2">Real-time pipeline</h1>
       <p class="lede summary reveal" style="--i:3">A personal project where I built the part of a recommendation system most people never see: the pipeline that turns clicks into fresh ranking signals. Kafka streams user events, Flink keeps a running summary for each user, and a FastAPI service serves those features from Redis. It handles 5,000 events per second, and updating only what changed cut processing time by 65%. Redis caching and connection pooling brought the slowest responses down from 92 ms to 51 ms. Everything runs on AWS, set up with Terraform and monitored with Prometheus and Grafana.</p>
-      <dl class="facts reveal" style="--i:4"><div><dt>Type</dt><dd>Personal project</dd></div><div><dt>Team</dt><dd>Solo</dd></div><div><dt>Stack</dt><dd>Kafka · Flink · Redis · FastAPI · Kubernetes · AWS</dd></div></dl>
+      <ul class="tags reveal" style="--i:4" aria-label="Tools"><li>Kafka</li><li>Flink</li><li>Redis</li><li>Kubernetes</li><li>AWS</li><li>Terraform</li></ul>
       
     </div>
   </header>
@@ -83,21 +83,21 @@
     <div class="decisions">
       <article class="decision">
         <h3>Incremental state, not full recompute</h3>
-        <p><b>Problem</b> Recomputing each user's features over the whole time window on every event wasted most of the work.</p>
-        <p><b>What I did</b> Flink keeps state for each user and updates the aggregate with each new event.</p>
-        <p class="result"><strong>65% less</strong> processing time, sustaining 5,000 events/s with p99 under 100 ms.</p>
+        <p><b>Problem.</b> Recomputing each user's features over the whole time window on every event wasted most of the work.</p>
+        <p><b>What I did.</b> Flink keeps state for each user and updates the aggregate with each new event.</p>
+        <p class="result">Processing time cut by <strong>65%</strong>; sustains <strong>5,000 events/s</strong> with p99 under 100 ms.</p>
       </article>
       <article class="decision">
         <h3>Cache and pool the serving path</h3>
-        <p><b>Problem</b> The slowest 1% of feature requests (p99) took 92 ms, too slow to fetch features at ranking time.</p>
-        <p><b>What I did</b> Added Redis caching and connection pooling, then load-tested with 1,000 concurrent simulated users.</p>
-        <p class="result"><strong>92 → 51 ms</strong> p99 latency (−45%) at 3,200 requests/s.</p>
+        <p><b>Problem.</b> The slowest 1% of feature requests (p99) took 92 ms, too slow to fetch features at ranking time.</p>
+        <p><b>What I did.</b> Added Redis caching and connection pooling, then load-tested with 1,000 concurrent simulated users.</p>
+        <p class="result">p99 latency <strong>92 → 51 ms</strong> (−45%) at <strong>3,200 requests/s</strong>.</p>
       </article>
       <article class="decision">
         <h3>Infrastructure as code, measured</h3>
-        <p><b>Problem</b> Clusters set up by hand are hard to repeat, and you can't fix bottlenecks you can't see.</p>
-        <p><b>What I did</b> Defined MSK and EKS in Terraform and instrumented throughput and latency with Prometheus and Grafana.</p>
-        <p class="result"><strong>Repeatable</strong> deploys, with dashboards that point to the slow step.</p>
+        <p><b>Problem.</b> Clusters set up by hand are hard to repeat, and you can't fix bottlenecks you can't see.</p>
+        <p><b>What I did.</b> Defined MSK and EKS in Terraform and instrumented throughput and latency with Prometheus and Grafana.</p>
+        <p class="result"><strong>Repeatable</strong> deploys and dashboards that point to the slow step.</p>
       </article>
     </div>
   </section>
