@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="site.css?v=20261215f">
+<link rel="stylesheet" href="site.css?v=20261215i">
 <style>
 .say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 </style>
@@ -40,7 +40,7 @@
     <div class="head-text">
       <h1 class="reveal" style="--i:2"><a class="co-link" href="https://www.tiktok.com/about?lang=en" target="_blank" rel="noopener" title="Visit www.tiktok.com/about?lang=en">TikTok</a></h1>
       <p class="lede summary reveal" style="--i:3">Next summer, I'll join TikTok as a Software Engineer Intern on the Ads Measurement, Signal &amp; Privacy team. Ad measurement answers a simple question for advertisers: did the ad actually work? Answering it means collecting huge numbers of events, like views and purchases, matching them to each other correctly, and reporting results quickly. It's the same backend and data work I did at ProNexus and Enhansys, at a much larger scale.</p>
-      <ul class="tags reveal" style="--i:4" aria-label="Topics"><li>Incoming · Summer 2027</li><li>Ads measurement</li><li>Data infrastructure</li></ul>
+      <dl class="facts reveal" style="--i:4"><div><dt>Role</dt><dd>Software Engineer Intern (incoming)</dd></div><div><dt>Team</dt><dd>Ads Measurement, Signal &amp; Privacy</dd></div><div><dt>Focus</dt><dd>Ads measurement · Data infrastructure</dd></div></dl>
     </div>
   </header>
   <section class="later">
@@ -130,7 +130,7 @@
       p.t += dt * sp;
       if (p.t >= 1) {
         if (p.seg === 0) {
-          if (p.kind === 'view') { views++; pending.push(p.from); p.done = true; flash('view logged', 'blue', HUB.clone().add(new T.Vector3(0, 1.2, 0))); }
+          if (p.kind === 'view') { views++; pending.push(p.from); p.done = true; if (!flashes.some(f => f.L.el.textContent === 'view logged')) flash('view logged', 'blue', HUB.clone().add(new T.Vector3(0, 1.2, 0))); }
           else { buys++; const i = pending.indexOf(p.from); if (i >= 0) { pending.splice(i, 1); matched++; pulse = 1; flash('✓ matched to its view', 'green', HUB.clone().add(new T.Vector3(0, 1.35, 0))); say.textContent = 'Purchase matched to the ad view.'; p.seg = 1; p.t = 0; } else p.done = true; }
         } else p.done = true;
       }

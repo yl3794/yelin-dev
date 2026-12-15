@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="site.css?v=20261215f">
+<link rel="stylesheet" href="site.css?v=20261215i">
 <style>
 
 .coach { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 18px; align-items: center; }
@@ -53,7 +53,7 @@ input[type=range] { width: 200px; accent-color: #C98A00; }
     <div class="head-text">
       <h1 class="reveal" style="--i:2"><a class="co-link" href="https://github.com/yl3794/skill2-backend" target="_blank" rel="noopener" title="Backend code on GitHub">Skill2</a></h1>
       <p class="lede summary reveal" style="--i:3">Skill2 is an AI movement coach my team built at the Cornell AI Hackathon. MediaPipe tracks your joints through a webcam, and Claude turns that movement data into simple advice about your form. I led backend development and integration: I built the FastAPI service that processes the pose data and sends feedback to our React app, and I agreed on the API details with our frontend teammates early so everything fit together at demo time.</p>
-      <ul class="tags reveal" style="--i:4" aria-label="Tools"><li>FastAPI</li><li>MediaPipe</li><li>Claude API</li><li>React</li></ul>
+      <dl class="facts reveal" style="--i:4"><div><dt>Type</dt><dd>Cornell AI Hackathon</dd></div><div><dt>Team</dt><dd>4 people · I led the backend</dd></div><div><dt>Stack</dt><dd>FastAPI · MediaPipe · Claude API · React</dd></div></dl>
     </div>
   </header>
   <section class="later">
@@ -78,21 +78,21 @@ input[type=range] { width: 200px; accent-color: #C98A00; }
     <div class="decisions">
       <article class="decision">
         <h3>The backend as the bridge</h3>
-        <p><b>Problem.</b> Pose detection produces raw joint coordinates, which a person can't act on.</p>
-        <p><b>What I did.</b> A FastAPI service processes the pose data and sends it to the Claude API, which reasons about the movement and writes the feedback.</p>
-        <p class="result">Users get <strong>actionable form feedback</strong> while they practice.</p>
+        <p><b>Problem</b> Pose detection produces raw joint coordinates, which a person can't act on.</p>
+        <p><b>What I did</b> A FastAPI service processes the pose data and sends it to the Claude API, which reasons about the movement and writes the feedback.</p>
+        <p class="result"><strong>Actionable</strong> form feedback while users practice.</p>
       </article>
       <article class="decision">
         <h3>Agree on the API first</h3>
-        <p><b>Problem.</b> In a hackathon, frontend and backend are built at the same time and can easily drift apart.</p>
-        <p><b>What I did.</b> I set the API contracts with our frontend teammates early, so both sides built against the same shape of data.</p>
-        <p class="result">An <strong>integrated workflow</strong> from pose detection to coaching at demo time.</p>
+        <p><b>Problem</b> In a hackathon, frontend and backend are built at the same time and can easily drift apart.</p>
+        <p><b>What I did</b> I set the API contracts with our frontend teammates early, so both sides built against the same shape of data.</p>
+        <p class="result"><strong>One flow</strong> from pose detection to coaching at demo time.</p>
       </article>
       <article class="decision">
         <h3>Tune with real users</h3>
-        <p><b>Problem.</b> Feedback that's technically right can still be confusing to the person exercising.</p>
-        <p><b>What I did.</b> We refined the user-facing feedback through live demo testing.</p>
-        <p class="result">Feedback refined <strong>before demo day</strong>.</p>
+        <p><b>Problem</b> Feedback that's technically right can still be confusing to the person exercising.</p>
+        <p><b>What I did</b> We refined the user-facing feedback through live demo testing.</p>
+        <p class="result"><strong>Refined</strong> feedback before demo day.</p>
       </article>
     </div>
   </section>
