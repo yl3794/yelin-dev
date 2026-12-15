@@ -69,6 +69,33 @@ input[type=range] { width: 200px; accent-color: #C98A00; }
     </div>
   </section>
   <figure class="photo later"><img src="ai-hackathon.jpg" alt="Ye and her teammates at the Cornell AI Hackathon"><figcaption>Our team</figcaption></figure>
+  <section class="later">
+    <h2>How it's built</h2>
+    <div class="arch" data-arch="{&quot;steps&quot;: [[&quot;Webcam&quot;, &quot;Video of the user moving&quot;, &quot;Browser&quot;], [&quot;Pose detection&quot;, &quot;Tracks joint positions frame by frame&quot;, &quot;MediaPipe&quot;], [&quot;Backend&quot;, &quot;Processes pose data and calls the model&quot;, &quot;FastAPI&quot;], [&quot;Coaching&quot;, &quot;Turns movement data into plain-language feedback&quot;, &quot;Claude API&quot;], [&quot;Interface&quot;, &quot;Shows the feedback during practice&quot;, &quot;React&quot;]], &quot;infra&quot;: &quot;Built in a team at the &lt;b&gt;Cornell AI Hackathon&lt;/b&gt; (March 2026). I led the &lt;b&gt;backend and integration&lt;/b&gt;.&quot;}"></div>
+  </section>
+  <section class="later">
+    <h2>Key engineering decisions</h2>
+    <div class="decisions">
+      <article class="decision">
+        <h3>The backend as the bridge</h3>
+        <p><b>Problem.</b> Pose detection produces raw joint coordinates, which a person can't act on.</p>
+        <p><b>What I did.</b> A FastAPI service processes the pose data and sends it to the Claude API, which reasons about the movement and writes the feedback.</p>
+        <p class="result">Users get <strong>actionable form feedback</strong> while they practice.</p>
+      </article>
+      <article class="decision">
+        <h3>Agree on the API first</h3>
+        <p><b>Problem.</b> In a hackathon, frontend and backend are built at the same time and can easily drift apart.</p>
+        <p><b>What I did.</b> I set the API contracts with our frontend teammates early, so both sides built against the same shape of data.</p>
+        <p class="result">An <strong>integrated workflow</strong> from pose detection to coaching at demo time.</p>
+      </article>
+      <article class="decision">
+        <h3>Tune with real users</h3>
+        <p><b>Problem.</b> Feedback that's technically right can still be confusing to the person exercising.</p>
+        <p><b>What I did.</b> We refined the user-facing feedback through live demo testing.</p>
+        <p class="result">Feedback refined <strong>before demo day</strong>.</p>
+      </article>
+    </div>
+  </section>
   <nav class="book" aria-label="More work" data-current="skill2.html"></nav>
 </main>
 <footer class="foot"><a href="index.html">← Back to home</a><a href="#">Back to top ↑</a></footer>
@@ -76,6 +103,7 @@ input[type=range] { width: 200px; accent-color: #C98A00; }
 <script src="site.js"></script>
 <script src="stickynav.js"></script>
 <script src="book.js"></script>
+<script src="arch.js"></script>
 <script src="scene3d.js"></script>
 <script>
 (() => {

@@ -87,6 +87,33 @@
       <p class="note">Example data</p>
     </div>
   </section>
+  <section class="later">
+    <h2>How it's built</h2>
+    <div class="arch" data-arch="{&quot;steps&quot;: [[&quot;R\u00e9sum\u00e9s &amp;amp; job posts&quot;, &quot;Raw text from applicants and openings&quot;, &quot;Input&quot;], [&quot;Skill extraction&quot;, &quot;An LLM classifies each skill into one shared taxonomy&quot;, &quot;LLM \u00b7 taxonomy&quot;], [&quot;Retrieval&quot;, &quot;Vector search pulls the closest roles for each applicant&quot;, &quot;FAISS&quot;], [&quot;Ranking&quot;, &quot;A learned model orders that short list&quot;, &quot;XGBoost&quot;], [&quot;Export&quot;, &quot;Shortlists written out incrementally, with retries&quot;, &quot;Python&quot;]], &quot;infra&quot;: &quot;Scale: &lt;b&gt;20,000+ applicants&lt;/b&gt; \u00d7 &lt;b&gt;3,000+ roles&lt;/b&gt;. Built in &lt;b&gt;Python&lt;/b&gt;.&quot;}"></div>
+  </section>
+  <section class="later">
+    <h2>Key engineering decisions</h2>
+    <div class="decisions">
+      <article class="decision">
+        <h3>Two stages, not one</h3>
+        <p><b>Problem.</b> Scoring every applicant against every role means more than 60 million pairs, too slow for a detailed model.</p>
+        <p><b>What I did.</b> FAISS retrieval narrows each applicant to a short list of likely roles first, so XGBoost only ranks a handful of candidates.</p>
+        <p class="result">Automated candidate <strong>shortlisting</strong> across the full pool.</p>
+      </article>
+      <article class="decision">
+        <h3>One vocabulary for skills</h3>
+        <p><b>Problem.</b> Résumés and job posts name the same skill differently, like “ReactJS” and “React,” so good matches were missed.</p>
+        <p><b>What I did.</b> LLM-based classification maps every skill onto a shared taxonomy before matching.</p>
+        <p class="result"><strong>Fewer overlooked</strong> qualified candidates and more recruiter-approved matches.</p>
+      </article>
+      <article class="decision">
+        <h3>Fast recovery from failed exports</h3>
+        <p><b>Problem.</b> Exports sometimes failed or were throttled by API rate limits, and reprocessing a candidate was slow.</p>
+        <p><b>What I did.</b> Incremental export writes, automatic retries, and rate-limit handling, so a failure only redoes what's missing.</p>
+        <p class="result">Reprocessing <strong>80% faster</strong>: 15 s → 3 s.</p>
+      </article>
+    </div>
+  </section>
   <nav class="book" aria-label="More work" data-current="pronexus.html"></nav>
 </main>
 <footer class="foot"><a href="index.html">← Back to home</a><a href="#">Back to top ↑</a></footer>
@@ -94,6 +121,7 @@
 <script src="site.js"></script>
 <script src="stickynav.js"></script>
 <script src="book.js"></script>
+<script src="arch.js"></script>
 <script src="scene3d.js"></script>
 <script>
 (() => {

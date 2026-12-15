@@ -74,6 +74,33 @@
       <div class="controls"><button class="btn" type="button" id="race">▶ Race</button></div>
     </div>
   </section>
+  <section class="later">
+    <h2>How it's built</h2>
+    <div class="arch" data-arch="{&quot;steps&quot;: [[&quot;User events&quot;, &quot;Clicks and views from the app&quot;, &quot;Producers&quot;], [&quot;Event stream&quot;, &quot;Durable, ordered stream of interactions&quot;, &quot;Kafka \u00b7 Amazon MSK&quot;], [&quot;Stream processing&quot;, &quot;Keeps a running state per user and updates only what changed&quot;, &quot;Flink&quot;], [&quot;Feature store&quot;, &quot;Latest ranking features, served from memory&quot;, &quot;Redis&quot;], [&quot;Feature API&quot;, &quot;Serves features to the ranker, with connection pooling&quot;, &quot;FastAPI&quot;]], &quot;infra&quot;: &quot;Runs on &lt;b&gt;Amazon EKS&lt;/b&gt;, provisioned with &lt;b&gt;Terraform&lt;/b&gt;, monitored with &lt;b&gt;Prometheus&lt;/b&gt; and &lt;b&gt;Grafana&lt;/b&gt;.&quot;}"></div>
+  </section>
+  <section class="later">
+    <h2>Key engineering decisions</h2>
+    <div class="decisions">
+      <article class="decision">
+        <h3>Incremental state, not full recompute</h3>
+        <p><b>Problem.</b> Recomputing each user's features over the whole time window on every event wasted most of the work.</p>
+        <p><b>What I did.</b> Flink keeps state for each user and updates the aggregate with each new event.</p>
+        <p class="result">Processing time cut by <strong>65%</strong>; sustains <strong>5,000 events/s</strong> with p99 under 100 ms.</p>
+      </article>
+      <article class="decision">
+        <h3>Cache and pool the serving path</h3>
+        <p><b>Problem.</b> The slowest 1% of feature requests (p99) took 92 ms, too slow to fetch features at ranking time.</p>
+        <p><b>What I did.</b> Added Redis caching and connection pooling, then load-tested with 1,000 concurrent simulated users.</p>
+        <p class="result">p99 latency <strong>92 → 51 ms</strong> (−45%) at <strong>3,200 requests/s</strong>.</p>
+      </article>
+      <article class="decision">
+        <h3>Infrastructure as code, measured</h3>
+        <p><b>Problem.</b> Clusters set up by hand are hard to repeat, and you can't fix bottlenecks you can't see.</p>
+        <p><b>What I did.</b> Defined MSK and EKS in Terraform and instrumented throughput and latency with Prometheus and Grafana.</p>
+        <p class="result"><strong>Repeatable</strong> deploys and dashboards that point to the slow step.</p>
+      </article>
+    </div>
+  </section>
   <nav class="book" aria-label="More work" data-current="rec-pipeline.html"></nav>
 </main>
 <footer class="foot"><a href="index.html">← Back to home</a><a href="#">Back to top ↑</a></footer>
@@ -81,6 +108,7 @@
 <script src="site.js"></script>
 <script src="stickynav.js"></script>
 <script src="book.js"></script>
+<script src="arch.js"></script>
 <script src="scene3d.js"></script>
 <script>
 (() => {

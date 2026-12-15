@@ -61,6 +61,33 @@
       <p class="note">Example data</p>
     </div>
   </section>
+  <section class="later">
+    <h2>How it's built</h2>
+    <div class="arch" data-arch="{&quot;steps&quot;: [[&quot;23 data sources&quot;, &quot;Electricity market APIs&quot;, &quot;REST APIs&quot;], [&quot;Orchestration&quot;, &quot;Schedules every source and retries failures with exponential backoff&quot;, &quot;Airflow&quot;], [&quot;Ingestion workers&quot;, &quot;Parallel requests in containers&quot;, &quot;Python \u00b7 Docker&quot;], [&quot;Transform&quot;, &quot;Shared cleaning rules across sources&quot;, &quot;dbt&quot;], [&quot;Time-series database&quot;, &quot;Idempotent writes, queryable market history&quot;, &quot;TimescaleDB&quot;]], &quot;infra&quot;: &quot;Backfilled &lt;b&gt;1.27M+ historic Italian electricity market records&lt;/b&gt; in &lt;b&gt;under an hour&lt;/b&gt;.&quot;}"></div>
+  </section>
+  <section class="later">
+    <h2>Key engineering decisions</h2>
+    <div class="decisions">
+      <article class="decision">
+        <h3>Parallel, containerized backfill</h3>
+        <p><b>Problem.</b> Years of historic market data had to be loaded before the team could query it.</p>
+        <p><b>What I did.</b> Ingestion runs as Dockerized workers that send API requests in parallel.</p>
+        <p class="result"><strong>1.27M+ records</strong> loaded in under one hour.</p>
+      </article>
+      <article class="decision">
+        <h3>Writes that are safe to retry</h3>
+        <p><b>Problem.</b> When a request fails and retries, a naive pipeline saves the same records twice.</p>
+        <p><b>What I did.</b> Every TimescaleDB write is idempotent: repeating a batch leaves the data unchanged instead of adding duplicates.</p>
+        <p class="result">Backfills with <strong>zero duplicate</strong> records during retries.</p>
+      </article>
+      <article class="decision">
+        <h3>Airflow instead of cron</h3>
+        <p><b>Problem.</b> Sources ran on cron jobs and by hand, so one flaky API meant manual cleanup.</p>
+        <p><b>What I did.</b> Moved ingestion, validation, and loading for all 23 sources into Airflow with exponential-backoff retries, and standardized transforms in dbt.</p>
+        <p class="result">Automatic recovery from transient failures, and <strong>56% less</strong> manual reconciliation.</p>
+      </article>
+    </div>
+  </section>
   <nav class="book" aria-label="More work" data-current="enhansys.html"></nav>
 </main>
 <footer class="foot"><a href="index.html">← Back to home</a><a href="#">Back to top ↑</a></footer>
@@ -68,6 +95,7 @@
 <script src="site.js"></script>
 <script src="stickynav.js"></script>
 <script src="book.js"></script>
+<script src="arch.js"></script>
 <script src="scene3d.js"></script>
 <script>
 (() => {

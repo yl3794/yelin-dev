@@ -280,3 +280,34 @@ a.ti:hover { transform: translateY(-3px) rotate(-2deg) scale(1.06); background: 
 .co-link:hover { background-size: 100% 100%; }
 .co-link .arr { display: inline-block; font-size: .5em; vertical-align: .75em; margin-left: 6px; color: var(--muted); transition: transform .25s var(--ease), color .25s; }
 .co-link:hover .arr { transform: translate(3px, -3px); color: var(--ink); }
+
+/* How it's built: components in order, joined by arrows with data flowing between them */
+.arch { margin-top: 8px; }
+.arch-flow { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 34px; counter-reset: s; }
+.arch-step { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 14px 14px 16px; border-radius: 14px; background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--line), 0 10px 20px -16px rgba(22, 24, 29, .35); }
+.arch-step b { font-size: 19px; line-height: 1.15; }
+.arch-what { font-size: 16px; color: var(--muted); line-height: 1.35; }
+.arch-step code { margin-top: auto; padding-top: 8px; font: 600 13px/1.3 var(--serif); letter-spacing: .06em; text-transform: uppercase; color: #8A6D12; }
+.arch-n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--sun); font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+/* the arrow to the next step, with a packet travelling along it */
+.arch-step:not(:last-child)::after { content: ""; position: absolute; top: 50%; left: 100%; width: 34px; height: 2px; background: repeating-linear-gradient(90deg, var(--ink) 0 5px, transparent 5px 9px); opacity: .45; }
+.arch-step:not(:last-child)::before { content: ""; position: absolute; z-index: 1; top: calc(50% - 4px); left: 100%; width: 9px; height: 9px; border-radius: 50%; background: var(--blue); animation: packet 1.8s calc(var(--i) * .3s) ease-in-out infinite; }
+@keyframes packet { 0% { transform: translateX(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateX(26px); opacity: 0; } }
+.arch-infra { margin-top: 16px; font-size: 17px; color: var(--muted); }
+.arch-infra b { color: var(--ink); font-weight: 600; }
+@media (max-width: 760px) {
+  .arch-flow { grid-auto-flow: row; grid-auto-columns: auto; gap: 26px; }
+  .arch-step:not(:last-child)::after { top: 100%; left: 28px; width: 2px; height: 26px; background: repeating-linear-gradient(180deg, var(--ink) 0 5px, transparent 5px 9px); }
+  .arch-step:not(:last-child)::before { top: 100%; left: 24px; animation-name: packet-down; }
+  @keyframes packet-down { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(18px); opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) { .arch-step::before { animation: none !important; opacity: 0; } }
+
+/* Key engineering decisions: problem, what I did, and the result */
+.decisions { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+.decision { display: flex; flex-direction: column; gap: 8px; padding: 18px 18px 20px; border-radius: 14px; background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--line); }
+.decision h3 { font-size: 21px; line-height: 1.2; }
+.decision p { font-size: 17px; line-height: 1.5; color: var(--muted); }
+.decision p b { color: var(--ink); font-weight: 600; }
+.decision .result { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 17px; color: var(--ink); }
+.decision .result strong { background: linear-gradient(transparent 58%, var(--sun) 58%); font-weight: 700; }
