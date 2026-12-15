@@ -375,3 +375,40 @@ main > section { padding-block: 44px 72px; }
 /* no section numbers: just a quiet hairline between sections */
 main > section[data-num]::before { content: none; }
 .toc a span { display: none; }
+
+/* ---- Spacing: generous, even rhythm on detail pages ----
+   One spacing scale (8 · 16 · 24 · 40 · 64 · 104), equal room above and below each section,
+   and shorter text lines so blocks read as calm columns. */
+main .head { margin-top: 40px; gap: 24px; padding-bottom: 88px; }
+.head h1 { line-height: 1.02; }
+.head .lede, .head p { max-width: 36em; line-height: 1.65; }
+.head .tags { margin-top: 8px; gap: 10px; }
+main > section { padding-block: 104px; }
+main > section:last-of-type { padding-bottom: 120px; }
+main > section h2 { margin-bottom: 16px; }
+.demo-cap { margin: 0 0 40px; max-width: 40em; line-height: 1.6; }
+section > p:not(.demo-cap) { max-width: 40em; }
+.demo { margin-top: 0; }
+.arch { margin-top: 40px; }
+.decisions { gap: 28px; margin-top: 40px; }
+.decision { padding: 28px 26px 30px; }
+.decision h3 { margin-bottom: 16px; }
+.decision p { margin-bottom: 14px; line-height: 1.6; }
+.decision .result { margin-top: 20px; padding-top: 16px; }
+.team { padding: 32px 32px 34px; gap: 16px 40px; margin-top: 40px; }
+.team p { line-height: 1.7; }
+.team p + p { margin-top: 14px; }
+@media (max-width: 640px) {
+  main .head { margin-top: 24px; padding-bottom: 56px; }
+  main > section { padding-block: 64px; }
+  main > section:last-of-type { padding-bottom: 80px; }
+  .demo-cap { margin-bottom: 28px; }
+  .decision, .team { padding: 22px 20px 24px; }
+}
+.head .head-text { gap: 22px; }
+.head h1 { margin-bottom: 4px; }
+.head .tags { margin-top: 12px; }
+.head .head-text { display: flex; flex-direction: column; gap: 0; }
+.head .head-text > h1 { margin: 0 0 28px; }
+.head .head-text > .lede.summary { margin: 0; }
+.head .head-text > .tags { margin: 32px 0 0; }
