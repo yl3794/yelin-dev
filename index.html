@@ -259,7 +259,8 @@ footer a:hover { color: var(--ink); }
 .pin .shot img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 1px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); filter: saturate(.92) contrast(1.03); }
 .pin.wide .shot img { aspect-ratio: 5 / 4; }
 /* dragging: the photo lifts off the board */
-.board.can-drag .pin { cursor: grab; touch-action: none; }
+.board.can-drag .pin, .board.can-drag .pin * { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
+.board.can-drag .pin img { pointer-events: none; }
 .pin.dragging { cursor: grabbing; z-index: 20; }
 .pin.dragging .shot { transform: rotate(var(--rot)) scale(1.05) !important; box-shadow: 0 2px 4px rgba(0, 0, 0, .2), 0 30px 40px -12px rgba(0, 0, 0, .5); transition: none; }
 /* hover caption on each photo, shown only where photos can be dragged */
@@ -724,8 +725,12 @@ footer a:hover { color: var(--ink); }
   const mark = () => board.classList.toggle('can-drag', free());
   mark(); addEventListener('resize', mark);
   let top = 10, drag = null, justDragged = false;
+  // the browser would otherwise start its own image drag and swallow the movement
+  board.addEventListener('dragstart', e => e.preventDefault());
   pins.forEach(pin => {
+    pin.querySelectorAll('img').forEach(i => i.setAttribute('draggable', 'false'));
     pin.addEventListener('pointerdown', e => {
+      if (free()) e.preventDefault();
       if (!free() || e.button !== 0) return;
       const b = board.getBoundingClientRect(), r = pin.getBoundingClientRect();
       drag = { pin, id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: r.left - b.left, oy: r.top - b.top, b, moved: false };

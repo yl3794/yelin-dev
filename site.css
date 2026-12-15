@@ -327,3 +327,48 @@ a.ti:hover { transform: translateY(-3px) rotate(-2deg) scale(1.06); background: 
 .team p + p { margin-top: 10px; }
 .team p strong { color: var(--ink); font-weight: 600; }
 @media (max-width: 640px) { .team { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- Detail pages: an editorial layout ----
+   Wider column to match the home page, generous space between sections, a hairline and a
+   section number above every heading, softer scroll-in, a reading-progress line, and an
+   "On this page" index in the margin. */
+main { max-width: 960px; gap: 0; padding-bottom: 40px; }
+footer.foot { max-width: 960px; }
+.head { gap: 16px; padding-bottom: 56px; }
+.lede.summary { max-width: 40em; }
+main > section { position: relative; padding-block: 64px 72px; border-top: 1px solid var(--line); scroll-margin-top: 72px; }
+main > section[data-num]::before { content: attr(data-num); position: absolute; top: -12px; left: 0; padding-right: 14px; background: var(--paper); font-size: 15px; font-weight: 600; letter-spacing: .14em; color: #8A6D12; }
+main > section h2 { margin-bottom: 26px; }
+main > .book { padding-top: 64px; border-top: 1px solid var(--line); }
+/* sections settle in slowly and smoothly; cards inside follow one after another */
+.later { opacity: 0; transform: translateY(28px); transition: opacity 1s cubic-bezier(.16, 1, .3, 1), transform 1s cubic-bezier(.16, 1, .3, 1); }
+.later.in { opacity: 1; transform: none; }
+.later .decision, .later .arch-step, .later .team { opacity: 0; transform: translateY(16px); transition: opacity .8s cubic-bezier(.16, 1, .3, 1), transform .8s cubic-bezier(.16, 1, .3, 1); }
+.later.in .decision, .later.in .arch-step, .later.in .team { opacity: 1; transform: none; }
+.later.in .decision:nth-child(2), .later.in .arch-step:nth-child(2) { transition-delay: .08s; }
+.later.in .decision:nth-child(3), .later.in .arch-step:nth-child(3) { transition-delay: .16s; }
+.later.in .arch-step:nth-child(4) { transition-delay: .24s; }
+.later.in .arch-step:nth-child(5) { transition-delay: .32s; }
+.decision, .team { transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.decision:hover { box-shadow: inset 0 0 0 1.5px var(--sun-deep), 0 18px 30px -22px rgba(22, 24, 29, .35); }
+/* reading progress: a thin yellow line along the top edge */
+.read-progress { position: fixed; z-index: 70; top: 0; left: 0; right: 0; height: 3px; background: var(--sun-deep); transform-origin: left; transform: scaleX(0); pointer-events: none; }
+/* "On this page": shown in the left margin on wide screens */
+.toc { position: fixed; z-index: 30; top: 50%; left: max(20px, calc(50% - 480px - 230px)); width: 190px; transform: translate(-8px, -50%); opacity: 0; pointer-events: none; transition: opacity .5s var(--ease), transform .5s var(--ease); display: none; }
+.toc.show { opacity: 1; transform: translate(0, -50%); pointer-events: auto; }
+.toc p { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.toc ol { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 1.5px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.toc a { position: relative; display: flex; gap: 10px; font-size: 16px; line-height: 1.3; color: var(--muted); transition: color .3s var(--ease); }
+.toc a span { font-size: 13px; font-weight: 600; letter-spacing: .08em; padding-top: 2px; color: #B9A56A; }
+.toc a:hover { color: var(--ink); }
+.toc a.on { color: var(--ink); font-weight: 600; }
+.toc a.on::before { content: ""; position: absolute; left: -15.5px; top: 0; bottom: 0; width: 2px; background: var(--sun-deep); }
+@media (min-width: 1440px) { .toc { display: block; } }
+@media (max-width: 640px) { main > section { padding-block: 48px 56px; } .head { padding-bottom: 40px; } }
+@media (prefers-reduced-motion: reduce) { .later, .later .decision, .later .arch-step, .later .team { opacity: 1; transform: none; transition: none; } }
+/* spacing fixes for the editorial layout */
+main > .back { margin-top: 28px; }
+main .head { margin-top: 18px; }
+main > section { padding-block: 44px 72px; }
+.banner-inner { max-width: 960px; }
+.head .tags { margin-top: 10px; }
