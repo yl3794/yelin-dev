@@ -160,7 +160,9 @@ nav a:hover::after, nav a.on::after { transform: scaleX(1); }
 .timeline .fill { position: absolute; left: 7px; top: 14px; bottom: 14px; width: 2px; background: var(--sun-deep); transform-origin: top; transform: scaleY(var(--p, 1)); }
 .timeline li { position: relative; }
 .timeline a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; align-items: baseline; padding: 12px 14px; margin-left: -6px; border-radius: 10px; transition: background .3s var(--ease), transform .3s var(--ease); }
-.timeline a:hover { background: var(--sun); transform: translateX(4px); }
+.timeline a:hover { transform: translateX(4px); }
+.timeline .co { background: linear-gradient(transparent 60%, var(--sun) 60%) no-repeat 0 0 / 0% 100%; transition: background-size .35s var(--ease); width: fit-content; }
+.timeline a:hover .co { background-size: 100% 100%; }
 .timeline .dot { position: absolute; left: -29px; top: 21px; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); transition: transform .3s var(--ease), background .3s; }
 .timeline a:hover .dot { transform: scale(1.3); background: var(--sun-deep); }
 .timeline .next .dot { background: var(--sun-deep); border-color: var(--sun-deep); }
@@ -247,15 +249,21 @@ footer a:hover { color: var(--ink); }
 .wheel-cap { font-style: italic; flex: 1; min-width: 12em; }
 
 /* Life: a cork pin board with pinned polaroids */
-.board { position: relative; aspect-ratio: 960 / 760; border-radius: 10px; border: 14px solid #8A6240;
+.board { position: relative; aspect-ratio: 960 / 800; border-radius: 10px; border: 14px solid #8A6240;
   background-color: #C9A06B;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(ellipse at 50% 40%, rgba(255, 240, 210, .35), transparent 70%);
   box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .12), inset 0 10px 24px rgba(0, 0, 0, .25), 0 18px 40px -18px rgba(22, 24, 29, .45); }
 .board::before { content: ""; position: absolute; inset: -14px; border-radius: 10px; pointer-events: none; box-shadow: inset 0 2px 0 rgba(255, 255, 255, .18), inset 0 -3px 0 rgba(0, 0, 0, .25); }
 .pin { position: absolute; left: var(--x); top: var(--y); width: var(--w); margin: 0; }
-.pin .shot { --r: var(--rot); padding: 10px 10px 46px; border-radius: 2px; background: #FFFDF8; box-shadow: 0 2px 3px rgba(0, 0, 0, .18), 0 14px 22px -8px rgba(0, 0, 0, .35); }
-.pin .shot img { display: block; width: 100%; height: auto; border-radius: 1px; }
-.pin figcaption { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-size: 18px; font-style: italic; color: var(--ink); pointer-events: none; transform: rotate(var(--rot)); }
+.pin .shot { --r: var(--rot); display: block; width: 100%; padding: 6% 6% 26%; border-radius: 3px; background: linear-gradient(160deg, #FFFFFF, #F4F1E8); box-shadow: 0 1px 2px rgba(0, 0, 0, .2), 0 16px 26px -10px rgba(0, 0, 0, .45); }
+.pin .shot img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 1px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); filter: saturate(.92) contrast(1.03); }
+.pin.wide .shot img { aspect-ratio: 5 / 4; }
+/* dragging: the photo lifts off the board */
+.board.can-drag .pin { cursor: grab; touch-action: none; }
+.pin.dragging { cursor: grabbing; z-index: 20; }
+.pin.dragging .shot { transform: rotate(var(--rot)) scale(1.05) !important; box-shadow: 0 2px 4px rgba(0, 0, 0, .2), 0 30px 40px -12px rgba(0, 0, 0, .5); transition: none; }
+.board-hint { margin-top: 10px; font-size: 17px; font-style: italic; color: var(--muted); text-align: center; }
+.pin figcaption { position: absolute; left: 0; right: 0; bottom: 5.5%; text-align: center; font-size: 19px; font-style: italic; color: var(--ink); pointer-events: none; transform: rotate(var(--rot)); }
 .pin::before { content: ""; position: absolute; z-index: 3; left: 50%; top: -9px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .85) 0 3px, transparent 4px), var(--pin);
   box-shadow: inset -2px -3px 4px rgba(0, 0, 0, .25), 2px 5px 5px rgba(0, 0, 0, .35); pointer-events: none; }
@@ -263,7 +271,8 @@ footer a:hover { color: var(--ink); }
 @media (max-width: 640px) {
   .board { aspect-ratio: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 14px; padding: 22px 12px 16px; border-width: 10px; }
   .pin { position: relative; left: auto; top: auto; width: auto; }
-  .pin figcaption { font-size: 15px; bottom: 8px; } .pin .shot { padding: 7px 7px 34px; }
+  .pin figcaption { font-size: 15px; }
+  .board-hint { display: none; }
 }
 /* The pitch video: sits on the TV screen, then floats in a corner when you scroll away so it keeps playing */
 .vplayer { position: fixed; z-index: 40; left: 0; top: 0; width: 0; height: 0; overflow: hidden; border-radius: 14px; background: #FFF1C4; opacity: 0; pointer-events: none; transition: opacity .3s; }
@@ -464,11 +473,12 @@ footer a:hover { color: var(--ink); }
     <h2 id="life-h">Life</h2>
     <p>Off the clock, I'm either on stage pretending to be someone else or backstage telling other people how to pretend. At home, I answer to Miaomiao, a cat with strong opinions, and San, a hamster with even stronger cheek pouches.</p>
     <div class="board" aria-label="Pin board of photos">
-      <figure class="pin later" style="--d:1;--x:3%;--y:5%;--w:43%;--rot:-3deg;--pin:#E4572E"><button class="shot" type="button"><img src="acting.jpg" alt="Ye on stage with the cast in costume after a show"></button><figcaption>Acting</figcaption></figure>
-      <figure class="pin later" style="--d:2;--x:52%;--y:9%;--w:44%;--rot:2.5deg;--pin:#F2C94C"><button class="shot" type="button"><img src="directing.jpg" alt="The full cast and crew on stage holding flowers after the show Ye directed"></button><figcaption>Directing</figcaption></figure>
-      <figure class="pin later" style="--d:3;--x:17%;--y:51%;--w:23%;--rot:4deg;--pin:#3B6FE0"><button class="shot" type="button"><img src="cat.jpg" alt="Miaomiao, my orange cat, rolling on her back"></button><figcaption>My Cat Miaomiao</figcaption></figure>
-      <figure class="pin later" style="--d:4;--x:58%;--y:54%;--w:23%;--rot:-3.5deg;--pin:#5BB98B"><button class="shot" type="button"><img src="hamster.jpg" alt="San, my Syrian hamster"></button><figcaption>My Hamster San</figcaption></figure>
+      <figure class="pin wide later" style="--d:1;--x:5%;--y:4%;--w:37%;--rot:-3deg;--pin:#E4572E"><button class="shot" type="button"><img src="acting.jpg" alt="Ye on stage with the cast in costume after a show"></button><figcaption>Acting</figcaption></figure>
+      <figure class="pin wide later" style="--d:2;--x:54%;--y:7%;--w:37%;--rot:2.5deg;--pin:#F2C94C"><button class="shot" type="button"><img src="directing.jpg" alt="The full cast and crew on stage holding flowers after the show Ye directed"></button><figcaption>Directing</figcaption></figure>
+      <figure class="pin later" style="--d:3;--x:16%;--y:52%;--w:27%;--rot:4deg;--pin:#3B6FE0"><button class="shot" type="button"><img src="cat.jpg" alt="Miaomiao, my orange cat, rolling on her back"></button><figcaption>My Cat Miaomiao</figcaption></figure>
+      <figure class="pin later" style="--d:4;--x:58%;--y:54%;--w:27%;--rot:-3.5deg;--pin:#5BB98B"><button class="shot" type="button"><img src="hamster.jpg" alt="San, my Syrian hamster"></button><figcaption>My Hamster San</figcaption></figure>
     </div>
+    <p class="board-hint">Drag the photos to rearrange the board. Click one to open it.</p>
   </section>
 
   <section id="contact" aria-labelledby="contact-h" class="later">
@@ -703,4 +713,39 @@ footer a:hover { color: var(--ink); }
 </script>
 </body>
 </html>
-<script src="stickynav.js"></script>
+<script src="stickynav.js?v=20261215"></script>
+<script>
+// Pin board: drag photos around the cork board; a short click still opens the photo
+(() => {
+  const board = document.querySelector('.board'); if (!board) return;
+  const pins = [...board.querySelectorAll('.pin')];
+  const free = () => getComputedStyle(pins[0]).position === 'absolute';   // phones show a simple grid instead
+  const mark = () => board.classList.toggle('can-drag', free());
+  mark(); addEventListener('resize', mark);
+  let top = 10, drag = null, justDragged = false;
+  pins.forEach(pin => {
+    pin.addEventListener('pointerdown', e => {
+      if (!free() || e.button !== 0) return;
+      const b = board.getBoundingClientRect(), r = pin.getBoundingClientRect();
+      drag = { pin, id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: r.left - b.left, oy: r.top - b.top, b, moved: false };
+    });
+  });
+  addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+    if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+    if (!drag.moved) { drag.moved = true; drag.pin.classList.add('dragging'); drag.pin.style.zIndex = ++top; drag.pin.setPointerCapture?.(e.pointerId); }
+    const { b, pin } = drag, w = pin.offsetWidth, h = pin.offsetHeight;
+    const x = Math.max(-w * .3, Math.min(b.width - w * .7, drag.ox + dx)), y = Math.max(-h * .2, Math.min(b.height - h * .6, drag.oy + dy));
+    pin.style.setProperty('--x', (x / b.width * 100).toFixed(2) + '%'); pin.style.setProperty('--y', (y / b.height * 100).toFixed(2) + '%');
+  });
+  const end = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (drag.moved) { drag.pin.classList.remove('dragging'); justDragged = true; setTimeout(() => justDragged = false, 50); }
+    drag = null;
+  };
+  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  // a drag should not also open the photo viewer
+  board.addEventListener('click', e => { if (justDragged) { e.stopPropagation(); e.preventDefault(); } }, true);
+})();
+</script>

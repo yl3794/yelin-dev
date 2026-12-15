@@ -26,7 +26,7 @@
     const [name, href, desc, bg, fg, hl, a] = items[i], ext = href.startsWith('http');
     const nm = href === cur
       ? `<span class="here">You are here</span><span class="big">${name}</span>`
-      : `<a class="big" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}>${name}</a>`;
+      : `<a class="big" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="nm-t">${name}</span></a>`;
     return `<div class="mpage ${side}" style="--bg:${bg};--fg:${fg};--hl:${hl}">${art[a]}${nm}<span class="ds">${desc}</span><span class="pn">${i + 2}</span></div>`;
   };
   const intro = `<div class="mpage bk" style="--bg:#FFF1C4;--fg:#16181D;--hl:#F2C94C"><span class="big">My work, in order</span><span class="small">Tap a page to turn it.<br>Tap a name to open it.</span><span class="pn">1</span></div>`;
@@ -52,6 +52,10 @@
     </div>
     <div class="book-nav"><button type="button" class="prev" aria-label="Previous page">‹</button><span class="where"></span><button type="button" class="next" aria-label="Next page">›</button></div>`;
   book.querySelectorAll('[data-copy] a').forEach(a => a.tabIndex = -1);
+  // each page is cut into strips, so hovering one copy of a name must light up every copy:
+  // otherwise only the slice under the mouse shows the highlight and the hover label
+  book.addEventListener('mouseover', e => { const a = e.target.closest('a.big'); if (!a) return; const leaf = a.closest('.mleaf'); leaf.querySelectorAll(`a.big[href="${a.getAttribute('href')}"]`).forEach(x => x.classList.add('hov')); });
+  book.addEventListener('mouseout', e => { const a = e.target.closest('a.big'); if (!a || (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('a.big') && e.relatedTarget.closest('a.big').getAttribute('href') === a.getAttribute('href'))) return; book.querySelectorAll('a.big.hov').forEach(x => x.classList.remove('hov')); });
   const scene = book.querySelector('.mag-scene'), mag = book.querySelector('.mag'), sw = book.querySelector('.swoosh');
   const leaves = [...book.querySelectorAll('.mleaf')].map(l => ({ root: l, strips: [l, ...l.querySelectorAll('.strip')] }));
   // strips width follows the page width
